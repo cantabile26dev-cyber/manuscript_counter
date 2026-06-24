@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>様式別 原稿枚数・行数換算ツール</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="app-header">
+        <p class="eyebrow">Manuscript Counter</p>
+        <h1>様式別 原稿枚数・行数換算ツール</h1>
+        <p class="lead">
+          文章を貼り付けるだけで、指定した「字数 × 行数」の様式に当てはめた場合の文字数・行数・枚数を計算できます。
+        </p>
+      </header>
+
+      <section class="workspace" aria-label="原稿換算ツール">
+        <div class="input-panel">
+          <div class="section-heading">
+            <h2>本文</h2>
+            <p>入力内容は保存されません。</p>
+          </div>
+          <textarea id="textInput" placeholder="ここに文章を貼り付けてください" spellcheck="false"></textarea>
+          <p class="privacy-note">入力内容はブラウザ内でのみ処理され、サーバーには送信されません。</p>
+        </div>
+
+        <aside class="settings-panel" aria-label="様式設定">
+          <div class="section-heading">
+            <h2>様式設定</h2>
+            <p>1ページに収める行数と1行の字数を指定します。</p>
+          </div>
+
+          <label class="field">
+            <span>プリセット</span>
+            <select id="presetSelect">
+              <option value="manuscript400">400字詰め原稿用紙</option>
+              <option value="chars30rows40">30字 × 40行</option>
+              <option value="chars40rows30">40字 × 30行</option>
+              <option value="chars40rows40">40字 × 40行</option>
+              <option value="custom">カスタム</option>
+            </select>
+          </label>
+
+          <div class="settings-grid">
+            <label class="field">
+              <span>1ページあたり行数</span>
+              <input id="rowsPerPage" type="number" inputmode="numeric" min="1" max="200" step="1" value="20">
+            </label>
+            <label class="field">
+              <span>1行あたり文字数</span>
+              <input id="charsPerLine" type="number" inputmode="numeric" min="1" max="200" step="1" value="20">
+            </label>
+          </div>
+
+          <p id="settingsError" class="error-message" role="alert" aria-live="polite"></p>
+
+          <div class="actions" aria-label="操作">
+            <button id="clearButton" type="button" class="secondary-button">入力クリア</button>
+            <button id="copyButton" type="button" class="primary-button">結果コピー</button>
+          </div>
+          <p id="copyMessage" class="copy-message" aria-live="polite"></p>
+        </aside>
+      </section>
+
+      <section class="results-section" aria-label="計算結果">
+        <div class="section-heading">
+          <h2>計算結果</h2>
+          <p id="formatSummary">様式：20行 × 20字</p>
+        </div>
+        <div class="result-grid">
+          <article class="result-card">
+            <span>通常文字数</span>
+            <strong id="normalChars">0字</strong>
+          </article>
+          <article class="result-card">
+            <span>空白除外文字数</span>
+            <strong id="spaceExcludedChars">0字</strong>
+          </article>
+          <article class="result-card">
+            <span>使用行数</span>
+            <strong id="usedLines">0行</strong>
+          </article>
+          <article class="result-card">
+            <span>換算枚数</span>
+            <strong id="convertedPages">0.00枚</strong>
+          </article>
+          <article class="result-card">
+            <span>必要枚数</span>
+            <strong id="requiredPages">0枚</strong>
+          </article>
+        </div>
+      </section>
+
+      <section class="rules-section" aria-label="カウントルール">
+        <div class="section-heading">
+          <h2>ルール</h2>
+          <p>半角空白・タブ・改行は文字数に含めず、全角空白は通常文字数に含めます。</p>
+        </div>
+        <ul class="rule-list">
+          <li>改行は配置計算では強制改行として扱い、改行後の行頭に1文字分のインデントを加算します。</li>
+          <li>空行は1行分として扱い、文末だけの改行は余分な行として数えません。</li>
+          <li>禁則処理や会話文専用処理は行わず、1行あたり文字数を超えたら次の行へ折り返します。</li>
+        </ul>
+      </section>
+    </main>
+
+    <script src="main.js"></script>
+  </body>
+</html>
